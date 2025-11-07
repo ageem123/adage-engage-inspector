@@ -1,0 +1,92 @@
+/**
+ * EditedElementListItem Component Styles
+ */
+
+.edited-element-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 8px;
+  background-color: var(--umb-color-surface, #ffffff);
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.edited-element-list-item:hover {
+  background-color: var(--umb-color-surface-hover, #f3f3f5);
+  border-color: var(--umb-color-border-hover, #a1a1a1);
+}
+
+.edited-element-list-item:focus {
+  outline: 2px solid var(--umb-color-focus, #3544b1);
+  outline-offset: 2px;
+}
+
+.edited-element-list-item.active {
+  background-color: var(--umb-color-focus-light, #e8eaf6);
+  border-color: var(--umb-color-focus, #3544b1);
+  box-shadow: 0 0 0 1px var(--umb-color-focus, #3544b1);
+}
+
+.edited-element-list-item.active:hover {
+  background-color: var(--umb-color-focus-light, #e8eaf6);
+}
+
+.list-item-content {
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.list-item-identifier {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--umb-color-text, #1b264f);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-selector {
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  color: var(--umb-color-text-muted, #515151);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--umb-color-text-muted, #515151);
+  transition: all 0.2s ease;
+}
+
+.list-item-remove:hover {
+  background-color: var(--umb-color-danger-light, #ffebee);
+  color: var(--umb-color-danger, #f44336);
+}
+
+.list-item-remove:focus {
+  outline: 2px solid var(--umb-color-focus, #3544b1);
+  outline-offset: 2px;
+}
+
+.list-item-remove:active {
+  transform: scale(0.95);
+}

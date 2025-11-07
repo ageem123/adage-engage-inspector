@@ -1,0 +1,83 @@
+<div ng-controller="EngageInspectorSettingsDashboardController as vm">
+    <umb-box>
+        <umb-box-header title="Engage Inspector Settings"></umb-box-header>
+        <umb-box-content>
+            <div class="umb-pane">
+                <uui-box headline="Configuration">
+                    <div slot="header">
+                        <p>
+                            <strong>Note:</strong> Settings are configured in <code>appsettings.json</code> and cannot be edited directly on this screen.
+                            You must update your application configuration files to change these values.
+                        </p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div ng-if="vm.loading" style="padding: 20px; text-align: center;">
+                        <umb-load-indicator></umb-load-indicator>
+                    </div>
+
+                    <!-- Error State -->
+                    <div ng-if="vm.error && !vm.loading" style="padding: 20px;">
+                        <uui-box style="--uui-color-border: var(--uui-color-danger);">
+                            <div style="padding: 15px;">
+                                <strong style="color: var(--uui-color-danger);">Error Loading Settings</strong>
+                                <p>{{vm.error}}</p>
+                            </div>
+                        </uui-box>
+                    </div>
+
+                    <!-- Settings Display -->
+                    <div ng-if="!vm.loading && !vm.error">
+                        <uui-property-layout label="Gemini API Key" description="API key for AI-powered code generation">
+                            <div slot="editor">
+                                <div ng-if="vm.settings.geminiApiKey">
+                                    <uui-input
+                                        type="password"
+                                        value="{{vm.settings.GeminiApiKey}}"
+                                        readonly
+                                        disabled
+                                        style="width: 100%; max-width: 500px;">
+                                    </uui-input>
+                                    <small style="color: var(--uui-color-success); margin-top: 5px; display: block;">
+                                        ✓ API Key is configured
+                                    </small>
+                                </div>
+                                <div ng-if="!vm.settings.geminiApiKey">
+                                    <uui-box style="--uui-color-border: var(--uui-color-warning);">
+                                        <div style="padding: 15px;">
+                                            <strong style="color: var(--uui-color-warning);">⚠ Not Configured</strong>
+                                            <p>The Gemini API Key is not configured. AI-powered features will not be available.</p>
+                                            <p><strong>To configure:</strong></p>
+                                            <ul style="margin-left: 20px;">
+                                                <li>Add the following section to your <code>appsettings.json</code>:
+                                                    <pre style="background: #f5f5f5; padding: 10px; margin-top: 5px; border-radius: 4px;">
+{
+  "EngageInspector": {
+    "GeminiApiKey": "YOUR_API_KEY_HERE"
+  }
+}</pre>
+                                                </li>
+                                                <li><a href="https://aistudio.google.com/api-keys">https://aistudio.google.com/api-keys</a></li>
+                                                <li>Or set the environment variable: <code>EngageInspector__GeminiApiKey</code></li>
+                                                <li>Restart the application after making changes</li>
+                                            </ul>
+                                        </div>
+                                    </uui-box>
+                                </div>
+                            </div>
+                        </uui-property-layout>
+
+                        <uui-property-layout label="Configuration Source" description="Where the settings are loaded from">
+                            <div slot="editor">
+                                <p>Settings are loaded from <strong>appsettings.json</strong>, environment variables, or configured .NET configuration providers.</p>
+                                <p style="margin-top: 10px;">
+                                    <small>For more information on configuration, see the plugin documentation.</small>
+                                </p>
+                            </div>
+                        </uui-property-layout>
+                    </div>
+                </uui-box>
+            </div>
+        </umb-box-content>
+    </umb-box>
+</div>

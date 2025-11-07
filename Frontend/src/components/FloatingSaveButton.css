@@ -1,0 +1,52 @@
+/* FloatingSaveButton Component Styles */
+
+.floating-save-button {
+  position: fixed;
+  bottom: 80px; /* Above the inspector entry point */
+  right: 24px;
+  min-width: 120px;
+  padding: 12px 20px;
+  background-color: var(--umb-color-interactive, #3544b1);
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  z-index: 9998; /* Below inspector panel (10000) but above most content */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--umb-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+.floating-save-button:hover:not(:disabled) {
+  background-color: var(--umb-color-interactive-hover, #2a3694);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.floating-save-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.floating-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.floating-save-button:focus-visible {
+  outline: 2px solid var(--umb-color-focus, #3544b1);
+  outline-offset: 2px;
+}
+
+.floating-save-button svg {
+  flex-shrink: 0;
+}
+
+.floating-save-button-text {
+  white-space: nowrap;
+}

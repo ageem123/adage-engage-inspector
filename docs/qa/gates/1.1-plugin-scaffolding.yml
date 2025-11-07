@@ -1,0 +1,64 @@
+schema: 1
+story: '1.1'
+story_title: 'Plugin Scaffolding'
+gate: CONCERNS
+status_reason: 'Route configuration concern and test brittleness identified; security and architecture are sound for scaffolding story'
+reviewer: 'Quinn (Test Architect)'
+updated: '2025-10-16T00:00:00Z'
+
+top_issues:
+  - severity: medium
+    category: design
+    description: 'Route action name case sensitivity not explicitly verified - HealthCheck method name may not match expected lowercase "healthcheck" route'
+    refs:
+      - 'src/Umbraco.Engage.Inspector/Controllers/EngageInspectorApiController.cs:19'
+    suggested_owner: dev
+  - severity: low
+    category: test-quality
+    description: 'Tests use reflection to validate anonymous type properties, making them brittle to response structure changes'
+    refs:
+      - 'tests/Umbraco.Engage.Inspector.Tests/Controllers/EngageInspectorApiControllerTests.cs:39-45'
+    suggested_owner: dev
+
+waiver:
+  active: false
+
+quality_score: 80
+expires: '2025-10-30T00:00:00Z'
+
+evidence:
+  tests_reviewed: 2
+  risks_identified: 2
+  trace:
+    ac_covered: [1, 2, 3]
+    ac_gaps: [4]
+
+nfr_validation:
+  security:
+    status: PASS
+    notes: 'Properly inherits UmbracoAuthorizedApiController, all endpoints protected by backoffice authentication'
+  performance:
+    status: PASS
+    notes: 'Simple healthcheck with no external dependencies, returns immediately'
+  reliability:
+    status: PASS
+    notes: 'Adequate for scaffolding story; no error handling needed for simple healthcheck'
+  maintainability:
+    status: PASS
+    notes: 'Clear documentation, simple focused implementation, good code clarity'
+
+recommendations:
+  immediate:
+    - action: 'Verify route configuration - confirm that HealthCheck method maps to lowercase "healthcheck" path or add explicit [HttpGet("healthcheck")] attribute'
+      refs:
+        - 'src/Umbraco.Engage.Inspector/Controllers/EngageInspectorApiController.cs:19'
+    - action: 'Consider creating a HealthCheckResponse DTO to replace anonymous type for type safety'
+      refs:
+        - 'src/Umbraco.Engage.Inspector/Controllers/EngageInspectorApiController.cs:21'
+  future:
+    - action: 'Add integration tests in future stories to validate actual HTTP routes and authentication'
+      refs:
+        - 'tests/Umbraco.Engage.Inspector.Tests/'
+    - action: 'Validate that Umbraco 13.11.0 provides all required features (version was downgraded from 14.0.0)'
+      refs:
+        - 'src/Umbraco.Engage.Inspector/Umbraco.Engage.Inspector.csproj:11'

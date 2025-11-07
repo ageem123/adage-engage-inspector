@@ -1,0 +1,8 @@
+{
+  "name": "Engage Inspector",
+  "version": "1.0.0",
+  "allowPackageTelemetry": false,
+  "javascript": [
+    "~/App_Plugins/EngageInspector/dashboards/settings.controller.js"
+  ]
+}

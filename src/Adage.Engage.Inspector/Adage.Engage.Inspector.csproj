@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+
+    <!-- NuGet Package Metadata -->
+    <PackageId>Adage.Engage.Inspector</PackageId>
+    <Version>0.5.0.0</Version>
+    <Authors>Mathieu Agee</Authors>
+    <Description>Visual A/B test and personalization inspector for Umbraco Engage. Enables content editors to visually select and configure content variants directly in the frontend.</Description>
+    <PackageProjectUrl>https://github.com/ageem123/umbraco-engage-inspector</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ageem123/umbraco-engage-inspector</RepositoryUrl>
+    <PackageTags>umbraco-marketplace;umbraco;plugin;ab-testing;engage;inspector;personalization</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Umbraco.Cms.Web.BackOffice" Version="13.6.0" />
+    <PackageReference Include="Umbraco.Engage" Version="13.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="package.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Include README and Icon for NuGet package -->
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Include App_Plugins content in NuGet package -->
+  <ItemGroup>
+    <Content Include="App_Plugins\**\*">
+      <PackagePath>content\App_Plugins\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+      <BuildAction>Content</BuildAction>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="App_Plugins\dashboards\settings.controller.js">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="App_Plugins\dashboards\settings.html">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="App_Plugins\package.manifest">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Umbraco Engage Inspector</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .test-container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+      }
+      .test-card {
+        background: #f5f5f5;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+        border-left: 4px solid #007bff;
+      }
+      h1 { color: #333; margin-top: 0; }
+      h2 { color: #666; }
+      button { padding: 10px 20px; margin: 5px; }
+    </style>
+    <script type="module" crossorigin src="/assets/index.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index.css">
+  </head>
+  <body>
+    <!-- Inspector UI will mount here -->
+    <div data-adage-engage-inspector></div>
+
+    <!-- Test content for element selection -->
+    <div class="test-container">
+      <h1 id="test-title">Test Content for Inspector</h1>
+      <p>Hover over and click different elements to test the inspector.</p>
+
+      <div class="test-card">
+        <h2>Card Title</h2>
+        <p>This is a paragraph inside a card. Try selecting it!</p>
+        <button>Button 1</button>
+        <button>Button 2</button>
+      </div>
+
+      <div class="test-card">
+        <h3>Another Section</h3>
+        <ul>
+          <li>List item 1</li>
+          <li>List item 2</li>
+          <li>List item 3</li>
+        </ul>
+      </div>
+
+      <p><strong>Instructions:</strong> Enable inspection mode, then hover over any element above. You should see a blue highlight. Click to select and edit styles.</p>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,279 @@
+/* StyleEditor Component Styles */
+
+.style-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--umb-spacing-2, 8px);
+  padding: var(--umb-spacing-4, 16px);
+  background-color: var(--umb-color-surface, #fff);
+  color: var(--umb-color-text, #1b264f);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+}
+
+/* Section Styles */
+.style-section {
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--umb-spacing-2, 8px);
+  padding: var(--umb-spacing-3, 12px);
+  background-color: var(--umb-color-surface-emphasis, #f3f3f5);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--umb-color-text, #1b264f);
+  transition: background-color 0.2s;
+}
+
+.section-header:hover {
+  background-color: var(--umb-color-surface-hover, #e9e9eb);
+}
+
+.section-header:focus {
+  outline: 2px solid var(--umb-color-focus, #3544b1);
+  outline-offset: -2px;
+}
+
+.section-icon {
+  font-size: 10px;
+  color: var(--umb-color-text-muted, #515662);
+  transition: transform 0.2s;
+}
+
+.section-title {
+  flex: 1;
+  text-align: left;
+}
+
+.section-content {
+  padding: var(--umb-spacing-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--umb-spacing-4, 16px);
+}
+
+/* Control Group Styles */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--umb-spacing-2, 8px);
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--umb-color-text, #1b264f);
+}
+
+.control-help-text {
+  font-size: 12px;
+  color: var(--umb-color-text-muted, #515662);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Input Styles */
+.control-input,
+.control-input-small,
+.control-select,
+.control-textarea {
+  padding: var(--umb-spacing-2, 8px);
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--umb-color-text, #1b264f);
+  background-color: var(--umb-color-surface, #fff);
+  transition: border-color 0.2s;
+}
+
+.control-input:focus,
+.control-input-small:focus,
+.control-select:focus,
+.control-textarea:focus {
+  outline: none;
+  border-color: var(--umb-color-focus, #3544b1);
+  box-shadow: 0 0 0 2px rgba(53, 68, 177, 0.1);
+}
+
+.control-input:disabled,
+.control-input-small:disabled,
+.control-select:disabled,
+.control-textarea:disabled {
+  background-color: var(--umb-color-surface-disabled, #f3f3f5);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.control-textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+/* Font Size with Unit Selector */
+.control-with-unit {
+  display: flex;
+  gap: var(--umb-spacing-2, 8px);
+}
+
+.control-with-unit .control-input {
+  flex: 1;
+}
+
+.control-select-unit {
+  padding: var(--umb-spacing-2, 8px);
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--umb-color-text, #1b264f);
+  background-color: var(--umb-color-surface, #fff);
+  cursor: pointer;
+  min-width: 70px;
+}
+
+.control-select-unit:focus {
+  outline: none;
+  border-color: var(--umb-color-focus, #3544b1);
+  box-shadow: 0 0 0 2px rgba(53, 68, 177, 0.1);
+}
+
+.control-select {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Button Group (Text Align) */
+.button-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.btn-group-item {
+  flex: 1;
+  padding: var(--umb-spacing-2, 8px) var(--umb-spacing-3, 12px);
+  border: none;
+  border-right: 1px solid var(--umb-color-border, #d8d7d9);
+  background-color: var(--umb-color-surface, #fff);
+  color: var(--umb-color-text, #1b264f);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-group-item:last-child {
+  border-right: none;
+}
+
+.btn-group-item:hover {
+  background-color: var(--umb-color-surface-hover, #e9e9eb);
+}
+
+.btn-group-item:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--umb-color-focus, #3544b1);
+  z-index: 1;
+}
+
+.btn-group-item.active {
+  background-color: var(--umb-color-interactive, #3544b1);
+  color: #fff;
+}
+
+.btn-group-item.active:hover {
+  background-color: var(--umb-color-interactive-hover, #2a3890);
+}
+
+/* Color Picker */
+.color-picker-group {
+  display: flex;
+  gap: var(--umb-spacing-2, 8px);
+  align-items: center;
+}
+
+.control-color-picker {
+  width: 50px;
+  height: 40px;
+  border: 1px solid var(--umb-color-border, #d8d7d9);
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.control-color-picker:focus {
+  outline: none;
+  border-color: var(--umb-color-focus, #3544b1);
+  box-shadow: 0 0 0 2px rgba(53, 68, 177, 0.1);
+}
+
+.color-hex-input {
+  flex: 1;
+  font-family: monospace;
+}
+
+/* Box Model (Padding/Margin) */
+.box-model {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--umb-spacing-3, 12px);
+  padding: var(--umb-spacing-3, 12px);
+  background-color: var(--umb-color-surface-emphasis, #f3f3f5);
+  border-radius: 4px;
+}
+
+.box-model-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--umb-spacing-1, 4px);
+}
+
+.box-model-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--umb-color-text-muted, #515662);
+}
+
+.control-input-small {
+  width: 100%;
+  padding: var(--umb-spacing-1, 4px) var(--umb-spacing-2, 8px);
+  font-size: 13px;
+}
+
+/* Accessibility: High Contrast Focus Indicators */
+@media (prefers-contrast: high) {
+  .section-header:focus,
+  .control-input:focus,
+  .control-input-small:focus,
+  .control-select:focus,
+  .control-select-unit:focus,
+  .control-textarea:focus,
+  .control-color-picker:focus,
+  .btn-group-item:focus {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .section-header,
+  .section-icon,
+  .control-input,
+  .control-input-small,
+  .control-select,
+  .control-textarea,
+  .btn-group-item {
+    transition: none;
+  }
+}

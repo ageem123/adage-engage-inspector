@@ -1,0 +1,50 @@
+schema: 1
+story: '5.4'
+story_title: 'Implement Backoffice API for Settings Management'
+gate: CONCERNS
+status_reason: 'Route attribute missing from GetSettings endpoint - actual URL is /GetSettings instead of required /settings'
+reviewer: 'Quinn (Test Architect)'
+updated: '2025-10-28T13:30:00Z'
+
+top_issues:
+  - severity: medium
+    category: requirements
+    description: 'GetSettings() method uses [HttpGet] without route parameter, resulting in /umbraco/api/EngageInspector/GetSettings URL instead of required /umbraco/api/EngageInspector/settings'
+    refs:
+      - 'src/Umbraco.Engage.Inspector/Controllers/EngageInspectorApiController.cs:57'
+    suggested_owner: dev
+    action: 'Change [HttpGet] to [HttpGet("settings")] on GetSettings() method'
+
+quality_score: 90
+expires: '2025-11-11T13:30:00Z'
+
+evidence:
+  tests_reviewed: 5
+  risks_identified: 1
+  trace:
+    ac_covered: [2, 3, 4, 5, 6, 7]
+    ac_gaps: [1]
+
+nfr_validation:
+  security:
+    status: PASS
+    notes: 'Endpoint properly secured via UmbracoAuthorizedApiController inheritance. No sensitive data exposure - API key not logged in plaintext.'
+  performance:
+    status: PASS
+    notes: 'Simple read operation with minimal overhead. No database queries or external calls.'
+  reliability:
+    status: PASS
+    notes: 'Excellent error handling with try-catch block and structured logging. Graceful null handling for missing configuration.'
+  maintainability:
+    status: PASS
+    notes: 'Clean code with comprehensive XML documentation. Clear separation of concerns. Simple DTO pattern correctly applied.'
+
+recommendations:
+  immediate:
+    - action: 'Add route parameter "settings" to HttpGet attribute on GetSettings() method'
+      refs: ['src/Umbraco.Engage.Inspector/Controllers/EngageInspectorApiController.cs:57']
+      rationale: 'AC #1 explicitly requires /umbraco/api/EngageInspector/settings endpoint, not /GetSettings'
+  future:
+    - action: 'Consider adding integration test to verify actual endpoint URL routing'
+      refs: ['tests/Umbraco.Engage.Inspector.Tests/Controllers/']
+      rationale: 'Unit tests mock the controller directly and do not verify routing configuration'

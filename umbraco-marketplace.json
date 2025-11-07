@@ -1,0 +1,57 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace.schema.json",
+  "packageId": "Adage.Engage.Inspector",
+  "packageName": "Adage Engage Inspector",
+  "version": "1.0.2",
+  "authorName": "Mathieu Agee",
+  "authorUrl": "https://github.com/ageem123",
+  "category": "Collaboration",
+  "description": "A visual A/B test and personalization inspector for Umbraco Engage. Enables content editors to visually select and configure content variants directly in the frontend with AI-powered assistance.",
+  "licenseType": "MIT",
+  "licenseUrl": "https://github.com/ageem123/adage-engage-inspector/blob/master/LICENSE",
+  "projectUrl": "https://github.com/ageem123/adage-engage-inspector",
+  "repositoryUrl": "https://github.com/ageem123/adage-engage-inspector",
+  "issueTrackerUrl": "https://github.com/ageem123/adage-engage-inspector/issues",
+  "documentationUrl": "https://github.com/ageem123/adage-engage-inspector#readme",
+  "tags": [
+    "umbraco-marketplace",
+    "ab-testing",
+    "personalization",
+    "engage"
+  ],
+  "compatibility": {
+    "minimumUmbracoVersion": "13.6.0",
+    "maximumUmbracoVersion": "15.0.0"
+  },
+  "screenshots": [
+    {
+      "caption": "Engaege preview link to inspector",
+      "url": "docs/screenshots/screenshot1.png"
+    },
+    {
+      "caption": "Visual element selection with click-to-edit",
+      "url": "docs/screenshots/screenshot2.png"
+    },
+    {
+      "caption": "Multi-element editing, AI-powered code generation, and real-time preview",
+      "url": "docs/screenshots/screenshot3.png"
+    }
+  ],
+  "additionalInfo": {
+    "requirements": [
+      "Umbraco CMS 13.6.0 or higher",
+      "Umbraco Engage 13.3.0 or higher",
+      ".NET 8.0",
+      "Gemini API key (for AI features)"
+    ],
+    "features": [
+      "Visual element selection with click-to-edit",
+      "AI-powered CSS and JavaScript generation",
+      "Real-time preview of changes",
+      "Multi-element editing support",
+      "Seamless A/B testing integration",
+      "Personalization variant configuration",
+      "Clean, production-ready code output"
+    ]
+  }
+}
