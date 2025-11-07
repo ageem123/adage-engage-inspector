@@ -34,6 +34,16 @@ Or via the NuGet Package Manager UI in Visual Studio:
 3. Search for "Adage.Engage.Inspector"
 4. Click "Install"
 
+### InspectorLoader
+
+Any page templates that want to use the inspector must load the scripts. The easiest way to do this is to add the following line to your main layout file (e.g., `Master.cshtml`):
+```csharp
+@using Adage.Engage.Inspector
+@inject InspectorLoader InspectorLoader
+...
+@Html.Raw(InspectorLoader.RenderAll(HttpContext.Current))
+```
+
 ## Configuration
 
 ### API Key Setup
@@ -191,8 +201,8 @@ When you save changes, the plugin generates:
 
 ## Support
 
-- **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/ageem123/umbraco-engage-inspector/issues)
-- **Repository**: [github.com/ageem123/umbraco-engage-inspector](https://github.com/ageem123/umbraco-engage-inspector)
+- **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/ageem123/adage-engage-inspector/issues)
+- **Repository**: [github.com/ageem123/adage-engage-inspector](https://github.com/ageem123/adage-engage-inspector)
 - **Author**: Mathieu Agee
 
 ## Contributing
@@ -211,12 +221,12 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Changelog
 
-### Version 1.0.2
+### Version 0.5.0.1
 - AI-powered CSS generation now properly saved to JavaScript output
 - Enhanced CSS parsing for inline style application
 - Bug fixes and stability improvements
 
-### Version 1.0.0
+### Version 0.5.0.0
 - Initial release
 - Visual element selection
 - Manual CSS editing

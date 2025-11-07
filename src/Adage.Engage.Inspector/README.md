@@ -1,6 +1,6 @@
 # Adage Engage Inspector
 
-**Version: 0.5.0.0** (Beta)
+**Version: 0.5.0.1** (Beta)
 
 A visual inspector tool for Umbraco Engage (formerly uMarketingSuite) that enables front-end editing of A/B test variations and personalization content through an intuitive interface.
 

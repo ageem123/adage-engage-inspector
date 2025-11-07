@@ -6,7 +6,7 @@
       <version>0.5.0.0</version>
       <iconUrl></iconUrl>
       <license url="https://opensource.org/licenses/MIT">MIT License</license>
-      <url>https://github.com/adage-tech/umbraco-engage-inspector</url>
+      <url>https://github.com/adage-tech/adage-engage-inspector</url>
       <requirements>
         <major>13</major>
         <minor>0</minor>
@@ -15,9 +15,9 @@
     </package>
     <author>
       <name>Adage Technologies</name>
-      <website>https://adage.tech</website>
+      <website>https://adagetech.com</website>
     </author>
-    <readme><![CDATA[Umbraco Engage Inspector Plugin
+    <readme><![CDATA[Adage Engage Inspector Plugin
 
 A backoffice inspector tool for viewing and managing Umbraco Engage (uMarketingSuite) A/B test data.
 
@@ -31,9 +31,9 @@ This package installs the backend API controller for the Engage Inspector.]]></r
   </info>
   <files>
     <file>
-      <guid>Umbraco.Engage.Inspector.dll</guid>
+      <guid>Adage.Engage.Inspector.dll</guid>
       <orgPath>/bin</orgPath>
-      <orgName>Umbraco.Engage.Inspector.dll</orgName>
+      <orgName>Adage.Engage.Inspector.dll</orgName>
     </file>
   </files>
 </umbPackage>
