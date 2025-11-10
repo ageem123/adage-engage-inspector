@@ -1,7 +1,19 @@
 {
   "permissions": {
     "allow": [
-      "Bash(dotnet pack:*)"
+      "Bash(dotnet pack:*)",
+      "Bash(dotnet build:*)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/bin/Debug/net8.0/wwwroot/App_Plugins/EngageInspector/assets/**)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/bin/Debug/net8.0/wwwroot/App_Plugins/EngageInspector/**)",
+      "Bash(dotnet remove:*)",
+      "Bash(dotnet add:*)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/bin/Debug/net8.0/wwwroot/App_Plugins/**)",
+      "Bash(test:*)",
+      "Read(//c/Users/magee/.nuget/packages/adage.engage.inspector/0.5.0.9/**)",
+      "Read(//c/Users/magee/.nuget/packages/adage.engage.inspector/0.5.1/staticwebassets/**)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/wwwroot/App_Plugins/EngageInspector/assets/**)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/wwwroot/App_Plugins/EngageInspector/**)",
+      "Read(//c/Users/magee/source/repos/adage-redesign/Adage-Redesign/src/AdageRedesign/**)"
     ],
     "deny": [],
     "ask": []

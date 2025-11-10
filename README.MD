@@ -38,10 +38,9 @@ Or via the NuGet Package Manager UI in Visual Studio:
 
 Any page templates that want to use the inspector must load the scripts. The easiest way to do this is to add the following line to your main layout file (e.g., `Master.cshtml`):
 ```csharp
-@using Adage.Engage.Inspector
-@inject InspectorLoader InspectorLoader
+@inject Adage.Engage.Inspector.Services.InspectorLoader InspectorLoader
 ...
-@Html.Raw(InspectorLoader.RenderAll(HttpContext.Current))
+@Html.Raw(InspectorLoader.RenderAll(Context))
 ```
 
 ## Configuration

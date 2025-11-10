@@ -28,6 +28,9 @@ public class EngageInspectorComposer : IComposer
         // Register GenCode with HttpClient
         builder.Services.AddHttpClient<IGenCode, GenCode>();
 
+        // Register InspectorLoader service
+        builder.Services.AddScoped<InspectorLoader>();
+
         // Register Settings Dashboard
         builder.Dashboards().Add<EngageInspectorSettingsDashboard>();
     }

@@ -8,7 +8,7 @@
 
     <!-- NuGet Package Metadata -->
     <PackageId>Adage.Engage.Inspector</PackageId>
-    <Version>0.5.0.1</Version>
+    <Version>0.5.0.2</Version>
     <Authors>Mathieu Agee</Authors>
     <Description>Visual A/B test and personalization inspector for Umbraco Engage. Enables content editors to visually select and configure content variants directly in the frontend.</Description>
     <PackageProjectUrl>https://github.com/ageem123/adage-engage-inspector</PackageProjectUrl>
@@ -34,26 +34,24 @@
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
+    <None Include="build\Adage.Engage.Inspector.targets" Pack="true" PackagePath="build\" />
   </ItemGroup>
 
   <!-- Include App_Plugins content in NuGet package -->
   <ItemGroup>
-    <Content Include="App_Plugins\**\*">
-      <PackagePath>content\App_Plugins\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
-      <BuildAction>Content</BuildAction>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <None Include="App_Plugins\**\*" Pack="true" PackagePath="staticwebassets\" />
   </ItemGroup>
+
+  <!-- Copy App_Plugins to output directory during build -->
   <ItemGroup>
-    <Content Update="App_Plugins\dashboards\settings.controller.js">
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-    <Content Update="App_Plugins\dashboards\settings.html">
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-    <Content Update="App_Plugins\package.manifest">
+    <Content Include="App_Plugins\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
   </ItemGroup>
+
+  <PropertyGroup>
+    <ContentTargetFolders>contentFiles;content</ContentTargetFolders>
+  </PropertyGroup>
 
 </Project>

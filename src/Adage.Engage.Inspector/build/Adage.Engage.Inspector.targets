@@ -1,0 +1,23 @@
+<Project>
+  <!-- Copy files to project wwwroot and output directory during build -->
+  <Target Name="CopyEngageInspectorFiles" BeforeTargets="Build">
+    <ItemGroup>
+      <EngageInspectorStaticFiles Include="$(MSBuildThisFileDirectory)..\staticwebassets\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(EngageInspectorStaticFiles)"
+          DestinationFiles="@(EngageInspectorStaticFiles->'$(MSBuildProjectDirectory)\wwwroot\App_Plugins\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(EngageInspectorStaticFiles)"
+          DestinationFiles="@(EngageInspectorStaticFiles->'$(OutputPath)wwwroot\App_Plugins\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Exclude the copied wwwroot files from static web asset processing to avoid conflicts -->
+  <ItemGroup>
+    <Content Update="wwwroot\App_Plugins\EngageInspector\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+</Project>
