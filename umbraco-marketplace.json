@@ -25,16 +25,16 @@
   },
   "Screenshots": [
     {
-      "Caption": "Engaege preview link to inspector",
-      "ImageUrl": "docs/screenshots/screenshot1.png"
+      "ImageUrl": "https://raw.githubusercontent.com/ageem123/adage-engage-inspector/refs/heads/main/docs/screenshots/screenshot1.png",
+      "Caption": "Engaege preview link to inspector"
     },
     {
-      "Caption": "Visual element selection with click-to-edit",
-      "ImageUrl": "docs/screenshots/screenshot2.png"
+      "ImageUrl": "https://raw.githubusercontent.com/ageem123/adage-engage-inspector/refs/heads/main/docs/screenshots/screenshot2.png",
+      "Caption": "Visual element selection with click-to-edit"
     },
     {
-      "Caption": "Multi-element editing, AI-powered code generation, and real-time preview",
-      "ImageUrl": "docs/screenshots/screenshot3.png"
+      "ImageUrl": "https://raw.githubusercontent.com/ageem123/adage-engage-inspector/refs/heads/main/docs/screenshots/screenshot3.png",
+      "Caption": "Multi-element editing, AI-powered code generation, and real-time preview"
     }
   ],
   "additionalInfo": {
