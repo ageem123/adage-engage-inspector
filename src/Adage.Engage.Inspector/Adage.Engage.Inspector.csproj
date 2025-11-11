@@ -8,7 +8,7 @@
 
     <!-- NuGet Package Metadata -->
     <PackageId>Adage.Engage.Inspector</PackageId>
-    <Version>0.5.0.2</Version>
+    <Version>0.5.0.3</Version>
     <Authors>Mathieu Agee</Authors>
     <Description>Visual A/B test and personalization inspector for Umbraco Engage. Enables content editors to visually select and configure content variants directly in the frontend.</Description>
     <PackageProjectUrl>https://github.com/ageem123/adage-engage-inspector</PackageProjectUrl>
